@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen-Ops | ניהול לקוחות חכם</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sand: #CACCBD;
+            --terracotta: #ECC09A;
+            --charcoal: #2D2D2D;
+            --cream: #f8f3eb;
+            --olive: #6B7B5E;
+            --light-sage: #f0ebe3;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: white;
+            color: var(--charcoal);
+            line-height: 1.5;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            padding: 32px 36px;
+            background: white;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot:nth-child(1) { background: var(--sand); }
+        .dot:nth-child(2) { background: var(--terracotta); }
+        .dot:nth-child(3) { background: var(--sage); }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: #C4785A;
+            font-weight: 500;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: #666;
+            margin-top: 8px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Main Content */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .section {
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--charcoal);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            background: var(--terracotta);
+            border-radius: 2px;
+        }
+
+        /* What We Do */
+        .what-we-do {
+            background: var(--cream);
+        }
+
+        .what-we-do p {
+            font-size: 0.88rem;
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        .service-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .service-list li {
+            font-size: 0.85rem;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+
+        .service-list li::before {
+            content: '✓';
+            color: var(--olive);
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        /* Who For */
+        .who-for {
+            background: white;
+            border: 1px solid #eee;
+        }
+
+        .pain-points {
+            list-style: none;
+        }
+
+        .pain-points li {
+            font-size: 0.85rem;
+            padding: 8px 0;
+            color: #555;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .pain-points li::before {
+            content: '→';
+            color: var(--terracotta);
+            font-weight: 500;
+        }
+
+        /* Stats Box */
+        .stats-section {
+            background: linear-gradient(135deg, var(--light-sage) 0%, #f5f7f3 100%);
+            padding: 20px 24px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+        }
+
+        .stats-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            text-align: center;
+            color: var(--charcoal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .stats-title::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            background: #C4785A;
+            border-radius: 2px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #C4785A;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .stat-source {
+            font-size: 0.65rem;
+            color: #999;
+            margin-top: 2px;
+        }
+
+        /* Outcomes */
+        .outcomes-section {
+            margin-bottom: 24px;
+        }
+
+        .outcomes-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .outcomes-title::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            background: var(--sage);
+            border-radius: 2px;
+        }
+
+        .outcomes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .outcome-card {
+            background: var(--cream);
+            padding: 14px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .outcome-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            margin: 0 auto 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--sand);
+            line-height: 1;
+        }
+
+        .outcome-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: #5a5a5a;
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .outcome-text {
+            font-size: 0.8rem;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        /* Approach */
+        .approach-section {
+            background: #fafafa;
+            padding: 18px 20px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+        }
+
+        .approach-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            text-align: center;
+        }
+
+        .approach-item {
+            font-size: 0.82rem;
+            color: #555;
+        }
+
+        .approach-item strong {
+            display: block;
+            color: var(--charcoal);
+            margin-bottom: 3px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--charcoal);
+            color: white;
+            padding: 20px 24px;
+            border-radius: 10px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-cta h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .footer-cta p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .footer-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--terracotta);
+            color: var(--charcoal);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .footer-contacts {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .contact-person {
+            text-align: center;
+        }
+
+        .contact-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .contact-link {
+            width: 32px;
+            height: 32px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .contact-link:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .contact-link.email {
+            font-size: 1.1rem;
+        }
+
+        @media print {
+            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .page { padding: 24px 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+            <h1>NextGen-Ops</h1>
+            <div class="tagline">ניהול לקוחות מבוסס AI</div>
+            <div class="subtitle">אנחנו הופכות מידע מפוזר לתמונה ברורה - כדי שתדעו בדיוק מי הלקוחות שלכם ומה הם צריכים</div>
+        </header>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- What We Do -->
+            <section class="section what-we-do">
+                <h2 class="section-title">מה אנחנו עושות</h2>
+                <p>אנחנו מסדרות את המידע על הלקוחות שלכם, מחברות בין כל המערכות, ובונות כלים שעוזרים לכם לקבל החלטות מהר ובביטחון.</p>
+                
+                <ul class="service-list">
+                    <li>איחוד מידע לקוחות ממערכות שונות למקום אחד</li>
+                    <li>בניית דשבורדים ברורים להנהלה ולצוותים</li>
+                    <li>זיהוי לקוחות בסיכון נטישה - לפני שזה קורה</li>
+                    <li>אוטומציות וסוכני AI שחוסכים שעות עבודה</li>
+                    <li>מודלים לזיהוי פרופיל הלקוח האידיאלי</li>
+                    <li>תשתית וארכיטקטורה של מידע - יעילה, נקייה וצרה</li>
+                </ul>
+            </section>
+
+            <!-- Who For -->
+            <section class="section who-for">
+                <h2 class="section-title">מכירים את זה ש...?</h2>
+                <ul class="pain-points">
+                    <li>המידע על הלקוחות מפוזר בין אקסלים, מערכות וראשים</li>
+                    <li>קשה לדעת מי הלקוחות הכי רווחיים ומי עומד לעזוב</li>
+                    <li>שאלות פשוטות מההנהלה דורשות ימים של חפירה</li>
+                    <li>עבודה ידנית שחוזרת על עצמה במקום להתמקד בלקוחות</li>
+                    <li>התובנות על הלקוחות לא מגיעות למי שצריך - מכירות, שיווק, הנהלה</li>
+                    <li>מקבלים החלטות לפי תחושת בטן במקום לפי מידע אמיתי</li>
+                </ul>
+            </section>
+        </div>
+
+        <!-- Stats -->
+        <section class="stats-section">
+            <div class="stats-title">למה זה משתלם</div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">25-95%</div>
+                    <div class="stat-label">עלייה ברווחיות משיפור של 5% בשימור לקוחות</div>
+                    <div class="stat-source">Bain & Company</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">+6 שעות</div>
+                    <div class="stat-label">חיסכון שבועי לכל איש צוות</div>
+                    <div class="stat-source">SmartSheet</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">68%</div>
+                    <div class="stat-label">שיפור באחוזי סגירה כשיודעים מי הלקוח האידיאלי</div>
+                    <div class="stat-source">TOPO Research</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Outcomes -->
+        <section class="outcomes-section">
+            <h2 class="outcomes-title">מה ישתנה אצלכם</h2>
+            <div class="outcomes-grid">
+                <div class="outcome-card">
+                    <div class="outcome-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+                    </div>
+                    <div class="outcome-text">תמונה אחת ברורה על כל לקוח</div>
+                </div>
+                <div class="outcome-card">
+                    <div class="outcome-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div class="outcome-text">תשובות להנהלה תוך דקות, לא ימים</div>
+                </div>
+                <div class="outcome-card">
+                    <div class="outcome-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="#5a5a5a"/></svg>
+                    </div>
+                    <div class="outcome-text">יודעים על מי להתמקד ולמה</div>
+                </div>
+                <div class="outcome-card">
+                    <div class="outcome-icon">
+                        <svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="14" rx="2"/><circle cx="12" cy="9" r="2"/><path d="M9 16h6"/><line x1="9" y1="20" x2="9" y2="18"/><line x1="15" y1="20" x2="15" y2="18"/></svg>
+                    </div>
+                    <div class="outcome-text">AI שעובד בשבילכם, לא במקומכם</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Approach -->
+        <section class="approach-section">
+            <div class="approach-title">איך אנחנו עובדות</div>
+            <div class="approach-grid">
+                <div class="approach-item">
+                    <strong>מתחילות מהמציאות שלכם</strong>
+                    לא פתרון גנרי - מותאם לעסק שלכם
+                </div>
+                <div class="approach-item">
+                    <strong>בונות בתוך הכלים שלכם</strong>
+                    בלי להחליף מערכות, בלי התחלה מאפס
+                </div>
+                <div class="approach-item">
+                    <strong>מעבירות לכם את הידע</strong>
+                    הכל נשאר שלכם, גם אחרי שסיימנו
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-top">
+                <div class="footer-cta">
+                    <h3>בואו נדבר</h3>
+                    <p>פגישת היכרות קצרה להבין מה אפשר לשפר אצלכם</p>
+                </div>
+                <div class="footer-buttons">
+                    <a href="https://calendar.app.google/3SnSh6SZsKrm8L8w9" class="btn btn-primary">לקביעת פגישה</a>
+                    <a href="https://naamaw.com/consulting/" class="btn btn-secondary">לאתר שלנו</a>
+                </div>
+            </div>
+            <div class="footer-contacts">
+                <div class="contact-person">
+                    <div class="contact-name">Bar Potash Pickel</div>
+                    <div class="contact-links">
+                        <a href="mailto:barpickel@gmail.com" class="contact-link email" title="אימייל">✉</a>
+                        <a href="https://www.linkedin.com/in/bar-pickel/" class="contact-link" title="לינקדאין">in</a>
+                    </div>
+                </div>
+                <div class="contact-person">
+                    <div class="contact-name">Naama Walzer</div>
+                    <div class="contact-links">
+                        <a href="mailto:naama.walz@gmail.com" class="contact-link email" title="אימייל">✉</a>
+                        <a href="https://www.linkedin.com/in/naama-walzer-560202223/" class="contact-link" title="לינקדאין">in</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        
+    </div>
+</body>
+</html>
